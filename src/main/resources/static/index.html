@@ -1,0 +1,52 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WebRTC + STOMP Demo (8081)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 20px; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; }
+  video { width: 360px; background: #000; border-radius: 8px; }
+  .card { border: 1px solid #ddd; border-radius: 12px; padding: 12px; }
+  #chat { height: 200px; overflow: auto; border: 1px solid #eee; padding: 8px; border-radius: 8px; }
+  input, button { padding: 8px; }
+</style>
+</head>
+<body>
+<h2>WebRTC + STOMP (SockJS) 예제 : 8081</h2>
+
+
+<div class="card">
+  <label>Room ID: <input id="roomId" value="test-room"/></label>
+  <label>닉네임: <input id="nick" value="user-"/></label>
+  <button id="btnJoin">참여/구독</button>
+  <button id="btnCall">호출(Offer 전송)</button>
+</div>
+
+
+<div class="row" style="margin-top:12px;">
+  <div class="card">
+    <h3>Local</h3>
+    <video id="localVideo" autoplay playsinline muted></video>
+  </div>
+  <div class="card">
+    <h3>Remote</h3>
+    <video id="remoteVideo" autoplay playsinline></video>
+  </div>
+</div>
+
+
+<div class="card" style="margin-top:12px;">
+  <h3>채팅</h3>
+  <div id="chat"></div>
+  <div style="margin-top:8px; display:flex; gap:8px;">
+    <input id="chatInput" placeholder="메시지" style="flex:1;"/>
+    <button id="chatSend">보내기</button>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
